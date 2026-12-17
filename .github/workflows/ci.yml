@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Checks the committed site in dist/: the same gates as `make check`, then
+# axe-core and Lighthouse in Chrome. dist/ is built locally with the ssg
+# pinned in mise.toml; ssg-pin checks that pin is the latest and built it.
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Check the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked tooling
+        run: npm ci --ignore-scripts
+
+      - name: Audit locked tooling
+        run: npm audit
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Rebuilding the post-build step changes nothing
+        run: |
+          test -d public || { mkdir public && cp -R dist/. public/; }
+          cp -R dist /tmp/dist-committed
+          python3 scripts/post-build.py
+          diff -r /tmp/dist-committed dist
+
+      - name: HTML validation
+        run: npm run check:html
+
+      - name: WCAG AAA contrast
+        run: python3 scripts/contrast.py
+
+      - name: Titles, descriptions, headings, links and images
+        run: python3 scripts/check-content.py
+
+      - name: Skeletonic is the latest release
+        run: bash scripts/check-skeletonic.sh
+
+      - name: ssg pin is the latest release and built dist/
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-ssg-pin.py
+
+      - name: Accessibility (axe-core, rendered)
+        run: |
+          ( cd dist && python3 -m http.server 8099 >/tmp/httpd.log 2>&1 & )
+          sleep 3
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" npm run check:a11y -- http://localhost:8099 dist
+
+      - name: Lighthouse (performance, accessibility, best practices, SEO)
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" npm run check:lighthouse -- http://localhost:8099

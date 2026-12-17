@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Toolchain for this site. The ssg pin is the single source of truth: CI
+# reads it from here, so local builds and deploys use the same generator.
+# Bump it to each new ssg release (scripts/check-ssg-pin.py fails if not).
+[tools]
+"cargo:ssg" = "0.0.77"

@@ -1,0 +1,23 @@
+{{#extends "base"}}
+{{#block "main"}}
+<section class="banner" aria-labelledby="page-heading">
+  <img class="banner-image"
+       src="https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-1200.webp 1200w"
+       sizes="100vw" width="1200" height="800" alt="Streaks of teal light, like windows sliding past"
+       fetchpriority="high" decoding="async" />
+  <div class="banner-body">
+    <div class="container stack">
+      <p class="eyebrow">{{eyebrow}}</p>
+      <h1 id="page-heading">{{headline}}</h1>
+      <p class="lead">{{lead}}</p>
+    </div>
+  </div>
+</section>
+<article class="section">
+  <div class="container prose">
+    {{!content}}
+  </div>
+</article>
+{{/block}}
