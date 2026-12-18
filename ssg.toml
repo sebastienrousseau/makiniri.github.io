@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+site_name = "Makiniri"
+site_title = "Makiniri: a scrolling window manager for macOS"
+site_description = "Makiniri tiles your Mac's windows in a scrolling strip, one column per window, and puts every window back when you stop. Free and open source."
+base_url = "https://makiniri.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "templates"
+output_dir = "public"

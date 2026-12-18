@@ -1,0 +1,15 @@
+# Makiniri
+
+> Makiniri is a scrolling window manager for macOS: it tiles the windows on each display in a strip, one column per window, scrolling to keep the focused one in view, and puts every window back when it stops. Free software (GPL-3.0-or-later) for Apple silicon Macs; 0.0.1 is an alpha built from source.
+
+## Pages
+- Home: https://makiniri.com/
+- Features: https://makiniri.com/features/
+- Keys: https://makiniri.com/keys/
+- Get started: https://makiniri.com/getting-started/
+- FAQ: https://makiniri.com/faq/
+- Security: https://makiniri.com/security/
+- Privacy: https://makiniri.com/privacy/
+
+## Source
+- https://github.com/sebastienrousseau/makiniri

@@ -1,0 +1,21 @@
+{
+  "name": "Makiniri",
+  "short_name": "Makiniri",
+  "description": "A scrolling window manager for macOS.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "https://cloudcdn.pro/makiniri/v1/icons/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cloudcdn.pro/makiniri/v1/icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

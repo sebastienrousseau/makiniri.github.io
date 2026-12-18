@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+
+    <!-- The site runs no script: script-src is 'none'. Images come only
+         from cloudcdn.pro; nothing is posted anywhere. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               base-uri 'none';
+               object-src 'none';
+               script-src 'none';
+               style-src 'self';
+               img-src 'self' https://cloudcdn.pro;
+               font-src 'self';
+               connect-src 'self';
+               manifest-src 'self';
+               form-action 'none'"
+    />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <!-- Social cards live on cloudcdn.pro, one per page, named for the
+         site version that drew them (scripts/og-cards.py). -->
+    <meta property="og:image" content="https://cloudcdn.pro/makiniri/v1/images/og-{{og_card}}-0.0.1.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{title}}" />
+    <meta name="twitter:image" content="https://cloudcdn.pro/makiniri/v1/images/og-{{og_card}}-0.0.1.png" />
+
+    {{#if noindex}}<meta name="robots" content="noindex, follow" />{{/if}}
+    <link rel="canonical" href="{{permalink}}" />
+    <link rel="alternate" hreflang="{{language}}" href="{{permalink}}" />
+    <link rel="alternate" hreflang="x-default" href="{{permalink}}" />
+
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/makiniri/v1/logos/makiniri.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cloudcdn.pro/makiniri/v1/icons/32x32.png" />
+    <link rel="apple-touch-icon" href="https://cloudcdn.pro/makiniri/v1/icons/180x180.png" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://makiniri.com/#website",
+            "url": "https://makiniri.com/",
+            "name": "Makiniri",
+            "description": "Makiniri tiles your Mac's windows in a scrolling strip and puts every window back when you stop.",
+            "inLanguage": "{{language}}",
+            "publisher": { "@id": "https://makiniri.com/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://makiniri.com/#author",
+            "name": "Sebastien Rousseau",
+            "url": "https://sebastienrousseau.com/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://makiniri.com/#software",
+            "name": "Makiniri",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 26 or later on Apple silicon",
+            "description": "A scrolling window manager for macOS: one column per window, side by side, scrolling to keep the focused one in view.",
+            "url": "https://makiniri.com/",
+            "image": "https://cloudcdn.pro/makiniri/v1/logos/makiniri.svg",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "isAccessibleForFree": true,
+            "author": { "@id": "https://makiniri.com/#author" },
+            "sameAs": ["https://github.com/sebastienrousseau/makiniri"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "{{permalink}}#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://makiniri.com/" },
+              { "@type": "ListItem", "position": 2, "name": "{{headline}}", "item": "{{permalink}}" }
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "https://makiniri.com/#website" },
+            "about": { "@id": "https://makiniri.com/#software" },
+            "dateModified": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="{{site_path}}site.css" />
+    <link rel="preload" as="image"
+          href="https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-1200.webp"
+          imagesrcset="https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-640.webp 640w,
+                       https://cloudcdn.pro/stocks/images/christopher-burns-Kj2SaNHG-hg-1200.webp 1200w"
+          imagesizes="100vw"
+          fetchpriority="high" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {{> header}}
+    <main id="main">
+      {{#block "main"}}{{/block}}
+    </main>
+    {{> footer}}
+  </body>
+</html>
