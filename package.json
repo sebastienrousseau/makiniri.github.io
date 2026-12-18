@@ -16,6 +16,6 @@
     "html-validate": "11.27.0",
     "lighthouse": "13.7.0",
     "puppeteer-core": "26.0.0",
-    "wrangler": "4.172.0"
+    "wrangler": "4.173.1"
   }
 }
