@@ -5,7 +5,7 @@
 # it against the registry's integrity hash, and fails if the committed file
 # differs from the one inside it. Bump VERSION to the latest release.
 set -euo pipefail
-VERSION="3.0.1"
+VERSION="0.0.17"
 PKG="@sebastienrousseau/skeletonic-stylus"
 cd "$(dirname "$0")/.."
 work="$(mktemp -d)"
