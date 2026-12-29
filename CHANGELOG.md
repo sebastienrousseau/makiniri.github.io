@@ -10,3 +10,10 @@
 - Logo, icons and social cards rendered for cloudcdn.pro.
 - Cloudflare Workers deploy, CI gates for HTML, contrast, content, axe and
   Lighthouse.
+
+### Changed
+
+- The Cloudflare Workers say what they are: `makiniri` is now `makiniri-site` and
+  `makiniri-preview` is now `makiniri-site-preview`. The route and the site are
+  unchanged.
+

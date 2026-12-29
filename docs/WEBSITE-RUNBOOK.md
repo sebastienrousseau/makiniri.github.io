@@ -6,6 +6,9 @@ Domain: makiniri.com · Repository: sebastienrousseau/makiniri.github.io · Work
 Last verified: 2026-12-17
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `makiniri` is now `makiniri-site` and `makiniri-preview` is now
+  `makiniri-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route makiniri.com/* (`wrangler.jsonc`)
 - [x] Missing paths answer 404 with the 404 page: `not_found_handling` is
       `none` and `worker/notFound.js` serves `/404/` with status 404, as on
