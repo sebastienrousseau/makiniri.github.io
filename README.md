@@ -59,4 +59,4 @@ live checks.
 ## License
 
 GPL-3.0-or-later, like Makiniri. See [`LICENSE`](LICENSE).
-`static/skeletonic.min.css` is Skeletonic 3.0.1, MIT or Apache-2.0.
+`static/skeletonic.min.css` is Skeletonic 0.0.17, MIT or Apache-2.0.
